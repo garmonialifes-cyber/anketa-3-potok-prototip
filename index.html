@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Анкета · ИИ-сотрудник за один день · 3-й поток</title>
+<style>
+@font-face{font-family:"Montserrat";src:url("assets/Montserrat.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root{
+  --bg:#F2EEE5;--card:#FFFDF9;--ink:#17292E;--ink2:#5D6B6E;
+  --accent:#00869A;--soft:#DFF2F2;--gold:#E5C47D;--gold2:#C29C51;--line:#E0DDD4;--warn:#CA5E55;
+  --shadow:0 16px 46px rgba(40,55,52,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Montserrat",system-ui,sans-serif;font-size:17px;line-height:1.5;min-height:100vh;overflow-x:hidden;position:relative}
+/* фон: мягкий круг и золотое кольцо */
+body::before{content:"";position:fixed;right:-220px;top:-220px;width:620px;height:620px;border-radius:50%;background:var(--soft);z-index:0;pointer-events:none}
+body::after{content:"";position:fixed;right:-150px;top:-150px;width:460px;height:460px;border-radius:50%;border:2.5px solid var(--gold);z-index:0;pointer-events:none;opacity:.8}
+.wrap{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:20px 18px 40px}
+.top{display:flex;align-items:center;gap:12px;padding:6px 2px 18px}
+.logo{width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:Georgia,serif;font-weight:700;font-size:20px;flex:none}
+.who b{display:block;font-size:15px;font-weight:700;line-height:1.2}
+.who span{font-size:13px;color:var(--ink2)}
+.progress{height:6px;background:rgba(255,255,255,.7);border-radius:6px;overflow:hidden;margin:0 2px 18px;box-shadow:inset 0 0 0 1px var(--line)}
+.progress i{display:block;height:100%;width:0;background:var(--accent);border-radius:6px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.card{background:var(--card);border-radius:30px;box-shadow:var(--shadow);padding:30px 26px 26px;animation:in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}.progress i{transition:none}}
+.step{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.1;margin:0 0 14px;letter-spacing:-.01em}
+h1{font-size:40px}h2{font-size:30px}
+.mark{color:var(--accent);position:relative;z-index:0;white-space:nowrap}
+.mark::after{content:"";position:absolute;left:-2%;right:-2%;bottom:-.14em;height:.32em;background:no-repeat center/100% 100% url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'><path d='M2 9 C30 3 50 12 80 7 S130 3 160 8 S190 6 198 5' fill='none' stroke='%23E5C47D' stroke-width='6' stroke-linecap='round'/></svg>");z-index:-1}
+.lead{color:var(--ink2);font-size:17px;margin:0 0 20px}
+.lead b{color:var(--ink);font-weight:700}
+.hint{font-size:14px;color:var(--ink2);margin:-6px 0 14px}
+label.f{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+input[type=text],textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;outline:none;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:170px;resize:none;line-height:1.55;overflow:hidden}
+input[type=text]:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(0,134,154,.14)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:16px 18px;cursor:pointer;transition:transform .15s,border-color .2s,background .2s,box-shadow .2s;min-height:60px}
+.opt:hover{border-color:var(--accent);transform:translateY(-1px)}
+.opt:focus-visible,.chip:focus-visible,.btn:focus-visible,.back:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.opt .ic{flex:none;width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:19px}
+.opt b{display:block;font-size:16px;line-height:1.3}
+.opt small{display:block;color:var(--ink2);font-size:13.5px;line-height:1.35;margin-top:2px}
+.opt.on{border-color:var(--accent);background:var(--soft);box-shadow:0 0 0 3px rgba(0,134,154,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{font:inherit;font-size:15px;font-weight:500;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:11px 17px;cursor:pointer;transition:all .18s;min-height:46px}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.chip.on::before{content:"✓ "}
+.nav{display:flex;align-items:center;gap:12px;margin-top:26px}
+.btn{flex:1;font:inherit;font-weight:700;font-size:17px;color:#fff;background:var(--accent);border:0;border-radius:999px;padding:16px 26px;cursor:pointer;transition:transform .15s,box-shadow .2s,opacity .2s;min-height:56px;box-shadow:0 10px 24px rgba(0,134,154,.25)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.38;cursor:not-allowed;box-shadow:none;transform:none}
+.btn.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.back{flex:none;font:inherit;font-weight:600;font-size:15px;color:var(--ink2);background:none;border:0;cursor:pointer;padding:14px 8px;min-height:48px}
+.skip{display:block;width:100%;text-align:center;margin-top:10px;font:inherit;font-size:15px;color:var(--ink2);background:none;border:0;cursor:pointer;padding:12px;text-decoration:underline;text-underline-offset:3px}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--ink2);margin-top:16px;cursor:pointer;line-height:1.45}
+.check input{flex:none;width:22px;height:22px;margin-top:1px;accent-color:var(--accent)}
+.check a{color:var(--accent)}
+.draft{background:#F6ECD4;border-radius:20px;padding:6px;margin-top:6px}
+.draft textarea{background:#FFFDF9;border-color:transparent}
+.tagline{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#7a5a12;background:#F6ECD4;border-radius:999px;padding:6px 12px;margin-bottom:10px}
+.prompts{display:grid;gap:10px;margin:6px 0 16px}
+.prompt{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:14px 16px}
+.prompt .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-family:Georgia,serif;font-weight:700;display:grid;place-items:center}
+.prompt b{display:block;font-size:15.5px}
+.prompt span{color:var(--ink2);font-size:14px}
+.upload{display:block;border:2px dashed var(--gold2);background:#FBF5E6;border-radius:22px;padding:22px 16px;text-align:center;cursor:pointer;font-weight:600;transition:background .2s}
+.upload:hover,.upload:focus-within{background:#F6ECD4}
+.upload input{position:absolute;opacity:0;width:1px;height:1px}
+.upload small{display:block;color:var(--ink2);font-weight:500;margin-top:4px;font-size:13.5px}
+.ladder{display:grid;gap:10px;margin:8px 0 6px}
+.rung{display:flex;gap:14px;align-items:flex-start;border-radius:22px;padding:16px 18px;background:#fff;border:1.5px solid var(--line);opacity:.55;transition:all .3s}
+.rung.got{opacity:1;border-color:var(--accent);background:var(--soft)}
+.rung .b{flex:none;width:38px;height:38px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:17px}
+.rung.got .b{background:var(--accent);color:#fff}
+.rung b{display:block;font-size:15.5px}
+.rung span{display:block;color:var(--ink2);font-size:14px;line-height:1.4;margin-top:2px}
+.rung em{font-style:normal;display:block;font-size:13px;font-weight:700;color:var(--accent);margin-top:6px}
+.picker{margin-top:16px}
+.toast{margin-top:14px;font-size:13px;color:var(--ink2);text-align:center}
+.proto{position:relative;z-index:1;width:max-content;max-width:92%;margin:14px auto 0;font-size:12px;font-weight:600;color:#7a5a12;background:#F6ECD4;border-radius:999px;padding:6px 14px;text-align:center}
+.foot{text-align:center;font-size:13px;color:var(--ink2);margin-top:20px}
+@media (max-width:420px){h1{font-size:34px}h2{font-size:26px}.card{padding:26px 20px 22px;border-radius:26px}body{font-size:16px}}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo" aria-hidden="true">С</div>
+    <div class="who"><b>Светлана Устратова</b><span>Мастерская ИИ решений</span></div>
+  </div>
+  <div class="progress" role="progressbar" aria-label="Прогресс анкеты" aria-valuemin="0" aria-valuemax="100"><i id="bar"></i></div>
+  <main id="app"></main>
+  <div class="foot">@ustratova_svetlana</div>
+  <div class="proto">Прототип · ответы пока никуда не отправляются</div>
+</div>
+
+<script>
+const S = {
+  name:'', contact:'', consent:false,
+  stage:'', blocker:[], useful:[], change:[], task:[], result:'', extra:'',
+  story:'', storyEdited:false, publish:'', sign:'', video:null, videoConsent:false, gift:''
+};
+
+const STAGES = [
+  {k:'using', ic:'🚀', t:'Уже использую ИИ-сотрудника в своих задачах'},
+  {k:'testing', ic:'🧪', t:'Собрал(а) и тестирую'},
+  {k:'started', ic:'🛠', t:'Начал(а), но пока не закончил(а)'},
+  {k:'none', ic:'🌱', t:'Пока не приступал(а) к практике'}
+];
+const USEFUL = ['Примеры ИИ-сотрудников','Помощь с выбором задачи','Пошаговая настройка','Шаблоны запросов','Обратная связь','Пока трудно сказать'];
+const CHANGE = ['Добавить примеры под мою сферу','Подробнее показать настройку нейросети','Дать больше времени на практику','Разобрать мою задачу или домашнее задание','Мне всего хватило'];
+const BLOCK = ['Не хватило времени','Неясно, с чего начать','Не получается установить программу','Не знаю, какую задачу можно делегировать ИИ','Нужна помощь куратора'];
+const TASKS = ['ответы клиентам','контент и посты','продажи','документы и отчёты','аналитика и цифры','обучение команды'];
+const RESULTS = [
+  ['using','ИИ-сотрудник уже работает в моих задачах'],
+  ['testing','ИИ-сотрудник собран, его тестирую'],
+  ['started','настройка в процессе, часть уже получилась'],
+];
+const GIFTS = ['Менеджер по продажам','Помощник по контенту','Помощник по документам','Аналитик по цифрам'];
+
+function flow(){
+  if(S.stage==='none') return ['welcome','who','stage','blocker','change','final'];
+  return ['welcome','who','stage','useful','change','story','publish','video','final'];
+}
+let cur='welcome';
+const $=s=>document.querySelector(s);
+const app=$('#app'), bar=$('#bar');
+
+function go(id){cur=id;render();window.scrollTo({top:0,behavior:'smooth'})}
+function next(){const f=flow();go(f[Math.min(f.indexOf(cur)+1,f.length-1)])}
+function prev(){const f=flow();go(f[Math.max(f.indexOf(cur)-1,0)])}
+function toggle(arr,v){const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1)}
+
+function nav({canNext=true,label='Дальше',skip=null,noBack=false}={}){
+  return `<div class="nav">${noBack?'':'<button class="back" data-act="back">← Назад</button>'}<button class="btn" data-act="next" ${canNext?'':'disabled'}>${label}</button></div>${skip?`<button class="skip" data-act="${skip.act}">${skip.t}</button>`:''}`;
+}
+function chips(list,arr,key){return `<div class="chips">${list.map(x=>`<button type="button" class="chip ${arr.includes(x)?'on':''}" data-chip="${key}" data-v="${x}" aria-pressed="${arr.includes(x)}">${x}</button>`).join('')}</div>`}
+
+function buildDraft(){
+  const p=[];
+  const t=S.task.length?S.task.join(', '):'';
+  if(t) p.push(`На практикум меня привела задача: ${t}.`);
+  if(S.useful.length && !(S.useful.length===1&&S.useful[0]==='Пока трудно сказать')){
+    const u=S.useful.filter(x=>x!=='Пока трудно сказать').map(x=>x.toLowerCase());
+    p.push(`Полезнее всего оказалось: ${u.join(', ')}.`);
+  }
+  if(S.result){const r=RESULTS.find(x=>x[0]===S.result);p.push(`Сейчас ${r[1]}.`)}
+  if(S.extra.trim()) p.push(S.extra.trim());
+  return p.join(' ');
+}
+
+const SCREENS={
+welcome(){return `<div class="card">
+  <div class="tagline">⏱ 2 минуты · есть бонус</div>
+  <h1>Расскажите, как <span class="mark">прошёл</span> практикум</h1>
+  <p class="lead">Благодарю, что были с нами! Мы хотим узнать, что у вас получилось и где ещё нужна помощь. <b>Даже если вы только начали или пока не сделали домашнее задание, ваш ответ важен.</b></p>
+  <p class="lead" style="margin-bottom:6px">За анкету вас ждёт подарок, а за отзыв и видео подарки больше.</p>
+  ${nav({label:'Начать',noBack:true})}
+</div>`},
+
+who(){return `<div class="card">
+  <div class="step">Шаг 1</div>
+  <h2>Как вас <span class="mark">зовут</span>?</h2>
+  <label class="f" for="name">Имя и фамилия</label>
+  <input id="name" type="text" autocomplete="name" value="${S.name}" placeholder="Например, Елена Иванова">
+  <label class="f" for="contact">Telegram или MAX, куда отправить подарок</label>
+  <input id="contact" type="text" value="${S.contact}" placeholder="@ник или номер телефона">
+  <label class="check"><input id="consent" type="checkbox" ${S.consent?'checked':''}><span>Согласен(на) на обработку моих данных для связи по анкете. <a href="#" onclick="return false">Политика обработки данных</a></span></label>
+  ${nav({canNext:S.name.trim().length>1&&S.contact.trim().length>2&&S.consent})}
+</div>`},
+
+stage(){return `<div class="card">
+  <div class="step">Шаг 2</div>
+  <h2>На каком вы <span class="mark">этапе</span> сейчас?</h2>
+  <p class="hint">Выберите один вариант</p>
+  <div class="opts">${STAGES.map(x=>`<button type="button" class="opt ${S.stage===x.k?'on':''}" data-stage="${x.k}"><span class="ic">${x.ic}</span><b>${x.t}</b></button>`).join('')}</div>
+  ${nav({canNext:!!S.stage})}
+</div>`},
+
+blocker(){return `<div class="card">
+  <div class="step">Шаг 3</div>
+  <h2>Что <span class="mark">мешает</span> начать?</h2>
+  <p class="hint">Это нормально. Отметьте всё, что подходит, и куратор поможет.</p>
+  ${chips(BLOCK,S.blocker,'blocker')}
+  ${nav({canNext:S.blocker.length>0})}
+</div>`},
+
+useful(){return `<div class="card">
+  <div class="step">Шаг 3</div>
+  <h2>Что оказалось <span class="mark">самым полезным</span>?</h2>
+  <p class="hint">Можно выбрать несколько</p>
+  ${chips(USEFUL,S.useful,'useful')}
+  ${nav({canNext:S.useful.length>0})}
+</div>`},
+
+change(){return `<div class="card">
+  <div class="step">Шаг 4</div>
+  <h2>Что нам стоит <span class="mark">изменить</span>?</h2>
+  <p class="hint">${S.stage==='none'?'Что помогло бы вам начать? ':''}Можно выбрать несколько</p>
+  ${chips(CHANGE,S.change,'change')}
+  <label class="f" for="chx">Своими словами (по желанию)</label>
+  <input id="chx" type="text" placeholder="Что ещё добавить или поменять">
+  ${nav({canNext:S.change.length>0})}
+</div>`},
+
+story(){
+  if(!S.storyEdited) S.story=buildDraft();
+  return `<div class="card">
+  <div class="step">Шаг 5 · ваш отзыв</div>
+  <h2>Соберём ваш <span class="mark">отзыв</span> за минуту</h2>
+  <label class="f">С какой задачей вы пришли?</label>
+  ${chips(TASKS,S.task,'task')}
+  <label class="f">Что получилось сейчас?</label>
+  <div class="opts" style="gap:8px">${RESULTS.map(x=>`<button type="button" class="opt ${S.result===x[0]?'on':''}" data-result="${x[0]}" style="min-height:52px;padding:12px 16px"><b>${x[1][0].toUpperCase()+x[1].slice(1)}</b></button>`).join('')}</div>
+  <label class="f" for="extra">Добавьте своё (по желанию)</label>
+  <input id="extra" type="text" value="${S.extra}" placeholder="Одно-два предложения о вашем опыте">
+  <label class="f" for="story">Ваш отзыв: можно править как угодно</label>
+  <div class="draft"><textarea id="story" placeholder="Нажмите на варианты выше, и здесь появится текст">${S.story}</textarea></div>
+  ${nav({canNext:S.story.trim().length>20})}
+</div>`},
+
+publish(){return `<div class="card">
+  <div class="step">Шаг 6</div>
+  <h2>Можно опубликовать <span class="mark">отзыв</span>?</h2>
+  <div class="opts">
+    ${[['name','✍️','Да, с моим именем','Подпишем так, как вы напишете'],['anon','🕶','Да, анонимно','Без имени и контактов'],['team','🔒','Только для команды практикума','Не публикуем']].map(x=>`<button type="button" class="opt ${S.publish===x[0]?'on':''}" data-pub="${x[0]}"><span class="ic">${x[1]}</span><span><b>${x[2]}</b><small>${x[3]}</small></span></button>`).join('')}
+  </div>
+  <div id="signbox" class="${S.publish==='name'?'':'hide'}">
+    <label class="f" for="sign">Как вас подписать</label>
+    <input id="sign" type="text" value="${S.sign||S.name}" placeholder="Имя, сфера, город">
+  </div>
+  ${nav({canNext:!!S.publish})}
+</div>`},
+
+video(){return `<div class="card">
+  <div class="tagline">🎁 Бонус больше</div>
+  <h2>Запишете <span class="mark">видео</span> на 30 секунд?</h2>
+  <p class="lead">Это по желанию. Видео ценнее текста, поэтому и подарок за него больше. Запишите с телефона, камеру наводить на себя.</p>
+  <div class="prompts">
+    <div class="prompt"><span class="n">1</span><div><b>С чем пришли</b><span>Какая задача была до практикума</span></div></div>
+    <div class="prompt"><span class="n">2</span><div><b>Что сделали</b><span>Что получилось собрать или настроить</span></div></div>
+    <div class="prompt"><span class="n">3</span><div><b>Что дальше</b><span>Что будете делать с ИИ-сотрудником</span></div></div>
+  </div>
+  <label class="upload" id="up"><input id="vfile" type="file" accept="video/*"><span id="vname">📹 Записать или выбрать видео</span><small>до 2 минут, формат любой</small></label>
+  <label class="check"><input id="vcons" type="checkbox" ${S.videoConsent?'checked':''}><span>Разрешаю опубликовать моё видео и изображение в каналах Светланы Устратовой с отметкой моего аккаунта.</span></label>
+  <p class="hint" style="margin:12px 0 0">Публикуем подходящие ролики, не все подряд.</p>
+  ${nav({canNext:!!S.video&&S.videoConsent,label:'Отправить видео'})}
+  <button class="skip" data-act="skipvideo">Пропустить, бонус за текст остаётся</button>
+</div>`},
+
+final(){
+  const textOK = S.stage!=='none' && S.story.trim().length>20 && (S.publish==='name'||S.publish==='anon');
+  const vid = !!S.video && S.videoConsent;
+  return `<div class="card">
+  <div class="tagline">✅ Анкета отправлена</div>
+  <h2>${S.name.trim()?S.name.trim().split(' ')[0]+', ':''}<span class="mark">благодарю</span>!</h2>
+  <p class="lead">${S.stage==='none'?'Куратор напишет вам и поможет начать. А пока заберите подарок.':'Ваш ответ помогает делать практикум лучше. Вот что вы получили.'}</p>
+  <div class="ladder">
+    <div class="rung got"><div class="b">🎁</div><div><b>За анкету: готовый ИИ-сотрудник на выбор</b><span>Выберите, кто вам нужнее всего</span></div></div>
+    ${S.stage==='none'?'':`<div class="rung ${textOK?'got':''}"><div class="b">${textOK?'✓':'✍️'}</div><div><b>За отзыв: письменный разбор вашего задания</b><span>${textOK?'Разберём ваше домашнее задание и пришлём, что улучшить':'Откроется, если написать отзыв и разрешить публикацию'}</span></div></div>
+    <div class="rung ${vid?'got':''}"><div class="b">${vid?'✓':'📹'}</div><div><b>За видео: публикация с отметкой, второй сотрудник и промокод</b><span>${vid?'Если ролик подойдёт, опубликуем с отметкой вашего аккаунта':'Откроется, если записать видео'}</span></div></div>`}
+  </div>
+  <div class="picker">
+    <label class="f">Выберите ИИ-сотрудника в подарок</label>
+    ${chips(GIFTS,S.gift?[S.gift]:[],'gift')}
+  </div>
+  <p class="toast">Подарок придёт в ${S.contact||'ваш мессенджер'} в течение дня.</p>
+</div>`}
+};
+
+function render(){
+  const f=flow(), i=f.indexOf(cur);
+  bar.style.width=Math.round(i/(f.length-1)*100)+'%';
+  bar.parentElement.setAttribute('aria-valuenow',Math.round(i/(f.length-1)*100));
+  app.innerHTML=SCREENS[cur]();
+  fit();
+}
+function fit(){const ta=$('#story');if(ta){ta.style.height='auto';ta.style.height=Math.max(170,ta.scrollHeight+4)+'px'}}
+
+/* делегирование событий */
+app.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act],[data-chip],[data-stage],[data-result],[data-pub]');
+  if(!t) return;
+  if(t.dataset.act==='next') return next();
+  if(t.dataset.act==='back') return prev();
+  if(t.dataset.act==='skipvideo'){S.video=null;return next()}
+  if(t.dataset.stage){S.stage=t.dataset.stage;return render()}
+  if(t.dataset.result){S.result=S.result===t.dataset.result?'':t.dataset.result;S.storyEdited=false;return render()}
+  if(t.dataset.pub){S.publish=t.dataset.pub;return render()}
+  if(t.dataset.chip){
+    const k=t.dataset.chip,v=t.dataset.v;
+    if(k==='gift'){S.gift=v;return render()}
+    toggle(S[k],v);
+    if(k==='useful'&&v==='Пока трудно сказать'&&S.useful.includes(v)) S.useful=[v];
+    if(k==='useful'&&v!=='Пока трудно сказать') S.useful=S.useful.filter(x=>x!=='Пока трудно сказать');
+    if(k==='change'&&v==='Мне всего хватило'&&S.change.includes(v)) S.change=[v];
+    if(k==='change'&&v!=='Мне всего хватило') S.change=S.change.filter(x=>x!=='Мне всего хватило');
+    if(k==='task') S.storyEdited=false;
+    const y=window.scrollY;render();window.scrollTo(0,y);
+  }
+});
+app.addEventListener('input',e=>{
+  const id=e.target.id,v=e.target.value;
+  if(id==='name'||id==='contact'||id==='consent'){
+    if(id==='consent') S.consent=e.target.checked; else S[id]=v;
+    app.querySelector('[data-act=next]').disabled=!(S.name.trim().length>1&&S.contact.trim().length>2&&S.consent);
+  }
+  if(id==='extra'){S.extra=v;if(!S.storyEdited){S.story=buildDraft();const ta=$('#story');if(ta){ta.value=S.story;fit()}}app.querySelector('[data-act=next]').disabled=!(S.story.trim().length>20)}
+  if(id==='story'){S.story=v;S.storyEdited=true;fit();app.querySelector('[data-act=next]').disabled=!(S.story.trim().length>20)}
+  if(id==='sign') S.sign=v;
+  if(id==='vcons'){S.videoConsent=e.target.checked;app.querySelector('[data-act=next]').disabled=!(S.video&&S.videoConsent)}
+  if(id==='vfile'){const f=e.target.files[0];S.video=f?f.name:null;$('#vname').textContent=f?'🎬 '+f.name:'📹 Записать или выбрать видео';app.querySelector('[data-act=next]').disabled=!(S.video&&S.videoConsent)}
+});
+/* после выбора чипов «Опыт» текст пересобирается */
+app.addEventListener('click',e=>{if(cur==='story'&&(e.target.closest('[data-result]')||e.target.closest('[data-chip=task]'))){/* render уже выполнен */}});
+render();
+</script>
+</body>
+</html>
